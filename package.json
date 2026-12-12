@@ -1,0 +1,56 @@
+{
+  "name": "badger-finance",
+  "version": "1.0.2",
+  "description": "BADGER - Management Financiar Personal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:frontend": "cd frontend && npm run build",
+    "dist": "npm run build:frontend && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.badger.finance",
+    "productName": "BADGER",
+    "npmRebuild": false,
+    "asar": false,
+    "directories": {
+      "output": "build-output"
+    },
+    "files": [
+      "main.js",
+      "backend/**/*",
+      "frontend/dist/**/*",
+      "node_modules/sqlite3/**/*",
+      "!backend/financiar.db",
+      "!backend/financiar.db-wal",
+      "!backend/financiar.db-shm",
+      "!backend/auth.db",
+      "!backend/auth.db-wal",
+      "!backend/auth.db-shm",
+      "!backend/vaults/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BADGER"
+    }
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.2"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "googleapis": "^178.0.0",
+    "sqlite3": "^6.0.1"
+  }
+}

@@ -1,0 +1,22 @@
+# Dependințe
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Foldere de build
+build-output/
+dist-electron/
+dist-final/
+frontend/dist/
+frontend/build/
+
+# Fișiere locale / sistem / secrete
+.env
+*.log
+nul
+
+# Date sensibile si baza de date locala
+backend/oauth_credentials.json
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
